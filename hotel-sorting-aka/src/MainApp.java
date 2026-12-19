@@ -66,8 +66,10 @@ public class MainApp {
             sorter.executeSort(new ArrayList<>(warmupData));
         }
 
-        System.out.println("\n=== HASIL BENCHMARK (CSV READY UNTUK GRAFIK EXCEL/PYTHON) ===");
-        System.out.println("Skenario,N,Ins_Time_ms,Ins_Comparisons,Merge_Time_ms,Merge_Comparisons");
+        System.out.println("\n=== HASIL BENCHMARK ===");
+        System.out.printf("%-22s | %6s | %16s | %16s | %14s | %16s%n",
+                "Skenario", "N", "Insertion (ms)", "Perbandingan", "Merge (ms)", "Perbandingan");
+        System.out.println("----------------------+--------+------------------+------------------+----------------+------------------");
 
         String[] scenarios = {"Best_NearlySorted", "Average_Random", "Worst_Reversed"};
 
@@ -105,8 +107,8 @@ public class MainApp {
                 double avgInsMs = (totalInsNano / (double) runs) / 1_000_000.0;
                 double avgMergeMs = (totalMergeNano / (double) runs) / 1_000_000.0;
 
-                System.out.printf("%s,%d,%.5f,%d,%.5f,%d\n", 
-                                  scenario, n, avgInsMs, insComp, avgMergeMs, mergeComp);
+                System.out.printf("%-22s | %6d | %16.5f | %16d | %14.5f | %16d%n",
+                        scenario.replace('_', ' '), n, avgInsMs, insComp, avgMergeMs, mergeComp);
             }
         }
     }
